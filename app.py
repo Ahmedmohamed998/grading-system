@@ -5,8 +5,6 @@ from grading_agent import GradingAgent
 import os
 from dotenv import load_dotenv
 
-load_dotenv()
-
 
 st.set_page_config(
     page_title="PTU Student Grading System",
@@ -87,7 +85,7 @@ def main():
     api_key = None
     try:
         # Try Streamlit secrets first (for cloud deployment)
-        api_key = st.secrets.get("GOOGLE_API_KEY")
+        api_key = st.secrets["GOOGLE_API_KEY"]
     except:
         # Fall back to environment variables (for local development)
         load_dotenv()
