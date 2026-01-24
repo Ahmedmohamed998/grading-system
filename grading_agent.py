@@ -6,12 +6,20 @@ import time
 
 
 class GradingAgent:
-    def __init__(self):
-        load_dotenv()
-        api_key = os.getenv('GOOGLE_API_KEY')
+    def __init__(self, api_key: str = None):
+        """
+        Initialize the Gemini model.
+        
+        Args:
+            api_key: Optional API key. If not provided, will try to load from environment.
+        """
+        if not api_key:
+            # Try loading from .env file (for local development)
+            load_dotenv()
+            api_key = os.getenv('GOOGLE_API_KEY')
         
         if not api_key:
-            raise ValueError("GOOGLE_API_KEY not found in environment variables")
+            raise ValueError("GOOGLE_API_KEY not found. Please provide API key or set it in environment variables.")
         
         genai.configure(api_key=api_key)
         self.model = genai.GenerativeModel('gemini-2.5-flash')

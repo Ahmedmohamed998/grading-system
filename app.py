@@ -81,12 +81,32 @@ def main():
         """)
         
         st.markdown("---")
-        st.info("💡 **Tip**: Make sure your `.env` file contains your `GOOGLE_API_KEY`")
+        st.info("💡 **Tip**: Configure your API key in Streamlit secrets or `.env` file")
+    
+    # Get API key from Streamlit secrets or environment variables
+    api_key = None
+    try:
+        # Try Streamlit secrets first (for cloud deployment)
+        api_key = st.secrets.get("GOOGLE_API_KEY")
+    except:
+        # Fall back to environment variables (for local development)
+        load_dotenv()
+        api_key = os.getenv('GOOGLE_API_KEY')
     
     # Check for API key
-    if not os.getenv('GOOGLE_API_KEY'):
-        st.error("⚠️ GOOGLE_API_KEY not found! Please create a `.env` file with your API key.")
-        st.code("GOOGLE_API_KEY=your_api_key_here", language="bash")
+    if not api_key:
+        st.error("⚠️ GOOGLE_API_KEY not found!")
+        st.markdown("""
+        **For local development:** Create a `.env` file with:
+        ```
+        GOOGLE_API_KEY=your_api_key_here
+        ```
+        
+        **For Streamlit Cloud:** Add your API key in the app settings under "Secrets":
+        ```toml
+        GOOGLE_API_KEY = "your_api_key_here"
+        ```
+        """)
         st.stop()
     
     # File upload section
@@ -161,7 +181,7 @@ F: Below 60 (Fail)""")
                 if process_button:
                     try:
                         with st.spinner("Initializing AI grading agent..."):
-                            agent = GradingAgent()
+                            agent = GradingAgent(api_key=api_key)
                         
                         is_valid, msg = agent.validate_criteria(criteria)
                         if not is_valid:
