@@ -25,6 +25,7 @@ Thumbs.db
 # Streamlit
 .streamlit/
 !.streamlit/secrets.toml.example
+!.streamlit/config.toml
 
 # Output files
 graded_*.xlsx

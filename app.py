@@ -37,6 +37,29 @@ st.markdown("""
         margin-left: auto;
         margin-right: auto;
     }
+    /* Hide GitHub icon and other toolbar elements */
+    header[data-testid="stHeader"] {
+        background-color: transparent;
+    }
+    /* Hide the GitHub icon */
+    button[kind="header"] {
+        display: none !important;
+    }
+    /* Hide Deploy button */
+    .styles_viewerBadge__1yB5_ {
+        display: none !important;
+    }
+    /* Hide GitHub link in menu */
+    #MainMenu {
+        visibility: hidden;
+    }
+    footer {
+        visibility: hidden;
+    }
+    /* Keep settings menu visible */
+    [data-testid="stToolbar"] {
+        display: flex !important;
+    }
     </style>
 """, unsafe_allow_html=True)
 
