@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 
 
 st.set_page_config(
-    page_title="PTU Student Grading System",
+    page_title="BATU Student Grading System",
     page_icon="🎓",
     layout="wide"
 )
@@ -30,12 +30,6 @@ st.markdown("""
         padding: 2rem;
         border-radius: 10px;
         margin-bottom: 2rem;
-    }
-    /* Center align images in columns */
-    [data-testid="column"] img {
-        display: block;
-        margin-left: auto;
-        margin-right: auto;
     }
     /* Hide GitHub icon and other toolbar elements */
     header[data-testid="stHeader"] {
@@ -66,25 +60,8 @@ st.markdown("""
 
 def main():
     # Display logos at the top
-    col1, col2, col3 = st.columns([1, 2, 1])
-    
-    with col1:
-        try:
-            st.image("photo_6025872608902974669_y-removebg-preview.png", width=150)
-        except:
-            pass
-    
-    with col2:
-        st.markdown('<div class="main-header">🎓 PTU Student Grading System</div>', unsafe_allow_html=True)
-    
-    with col3:
-        try:
-            st.image("photo_6025872608902974670_y-removebg-preview.png", width=150)
-        except:
-            pass
-    
+    st.markdown('<div class="main-header">🎓 BATU Student Grading System</div>', unsafe_allow_html=True)
     st.markdown("---")
-    
     with st.sidebar:
         st.header("📋 Instructions")
         st.markdown("""
@@ -298,8 +275,8 @@ F: Below 60 (Fail)""")
     st.markdown(
         """
         <div style='text-align: center; padding: 20px; color: #666;'>
-            <p style='margin: 0; font-size: 14px;'>© 2026 Delta Team | All Rights Reserved</p>
-            <p style='margin: 5px 0 0 0; font-size: 12px;'>PTU Student Grading System</p>
+            <p style='margin: 0; font-size: 14px;'>© 2026 NetCode Team | All Rights Reserved</p>
+            <p style='margin: 5px 0 0 0; font-size: 12px;'>BATU Student Grading System</p>
         </div>
         """,
         unsafe_allow_html=True

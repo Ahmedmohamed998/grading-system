@@ -29,7 +29,9 @@ def validate_excel_structure(df: pd.DataFrame) -> Tuple[bool, Optional[str]]:
     
     if not pd.api.types.is_numeric_dtype(df['Score']):
         try:
-            df['Score'] = pd.to_numeric(df['Score'])
+            columns=['المجموع','المجموع الكلي','الدرحة التهائية','Score','Total']
+            for col in columns:
+                df[col] = pd.to_numeric(df[col])
         except:
             return False, "Score column must contain numeric values"
     
