@@ -66,16 +66,10 @@ def main():
         st.header("📋 Instructions")
         st.markdown("""
         1. **Upload Excel File** with columns:
-           - `ID`: Student ID
-           - `Name`: Student name
-           - `Score`: Student score
         
-        2. **Enter Grading Criteria** manually
-           - Example: "A: 90-100, B: 80-89, C: 70-79, D: 60-69, F: Below 60"
+        2. **Process Grades** using AI
         
-        3. **Process Grades** using AI
-        
-        4. **Download Results** with new Grade column
+        3. **Download Results** with new Grade column
         """)
         
         st.markdown("---")
@@ -148,7 +142,9 @@ B: 80-84 (Above Average)
 C+: 75-79 (Average)
 C: 70-74 (Satisfactory)
 D: 60-69 (Pass)
-F: Below 60 (Fail)""")
+F: Below 60 (Fail)
+او كتابة التقديرات باي صيغه
+""")
             
             criteria = st.text_area(
                 "Enter your grading criteria:",
