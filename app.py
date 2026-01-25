@@ -71,9 +71,6 @@ def main():
         
         3. **Download Results** with new Grade column
         """)
-        
-        st.markdown("---")
-        st.info("💡 **Tip**: Configure your API key in Streamlit secrets or `.env` file")
     
     # Get API key from Streamlit secrets or environment variables
     api_key = None
